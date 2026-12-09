@@ -1,0 +1,521 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "installCommand": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/form.js": {
+      "maxDuration": 15,
+      "excludeFiles": "public/**"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/((?!api/)(?:[^/]+/)*[^/.]+)",
+      "destination": "/$1/",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/wp-sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/sitemap_index.xml",
+      "destination": "/wp-sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/feed/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/comments/feed/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-login.php",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/wp-admin/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1398"
+        }
+      ],
+      "destination": "/2024/01/11/what-is-the-importance-of-emergency-dentist-services/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1399"
+        }
+      ],
+      "destination": "/2024/01/10/5-signs-your-child-should-see-a-pediatric-dentist/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1400"
+        }
+      ],
+      "destination": "/2024/01/12/do-dental-implants-make-you-look-younger/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1401"
+        }
+      ],
+      "destination": "/2024/01/13/why-it-is-important-to-repair-a-chipped-tooth/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1402"
+        }
+      ],
+      "destination": "/2024/01/08/a-complete-guide-for-eating-after-dental-implants/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1403"
+        }
+      ],
+      "destination": "/2024/01/07/root-canals-most-important-facts-you-should-know/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1404"
+        }
+      ],
+      "destination": "/2024/01/05/7-most-popular-cosmetic-dentistry-treatments/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1405"
+        }
+      ],
+      "destination": "/2024/01/04/keeping-kids-teeth-healthy-in-3-easy-steps/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1406"
+        }
+      ],
+      "destination": "/2024/01/02/clear-aligner-braces-vs-traditional-braces/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "1575"
+        }
+      ],
+      "destination": "/contacts/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "1575"
+        }
+      ],
+      "destination": "/contacts/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2975"
+        }
+      ],
+      "destination": "/cmsms_doctor/tasneem-kamoni/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "2980"
+        }
+      ],
+      "destination": "/cmsms_doctor/fasheha-bavabahurudeen/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28672"
+        }
+      ],
+      "destination": "/services/ortho-solutions/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28673"
+        }
+      ],
+      "destination": "/services/emergency-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28674"
+        }
+      ],
+      "destination": "/services/gum-care/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28675"
+        }
+      ],
+      "destination": "/services/wisdom-tooth-extraction/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28676"
+        }
+      ],
+      "destination": "/services/whitening-boost/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28677"
+        }
+      ],
+      "destination": "/services/pediatric-dentistry/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28678"
+        }
+      ],
+      "destination": "/services/restorative-bliss/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28714"
+        }
+      ],
+      "destination": "/product/toothpaste/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28715"
+        }
+      ],
+      "destination": "/product/electric-toothbrush/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28718"
+        }
+      ],
+      "destination": "/product/face-mask/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28719"
+        }
+      ],
+      "destination": "/product/toothpaste-with-charcoal/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28720"
+        }
+      ],
+      "destination": "/product/essential-floss/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "28721"
+        }
+      ],
+      "destination": "/product/smart-floss/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "29211"
+        }
+      ],
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "29211"
+        }
+      ],
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "29213"
+        }
+      ],
+      "destination": "/doctors/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "29213"
+        }
+      ],
+      "destination": "/doctors/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "30970"
+        }
+      ],
+      "destination": "/appointment-page/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "30970"
+        }
+      ],
+      "destination": "/appointment-page/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "page_id",
+          "value": "32861"
+        }
+      ],
+      "destination": "/__trashed/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "32861"
+        }
+      ],
+      "destination": "/__trashed/",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "33090"
+        }
+      ],
+      "destination": "/cmsms_doctor/fatima/",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/wp-content/uploads/(.*)\\.(jpg|jpeg|png|gif|webp|svg|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=10368000"
+        }
+      ]
+    },
+    {
+      "source": "/(wp-content|wp-includes)/(.*)\\.(woff2|woff|ttf|eot)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=10368000"
+        }
+      ]
+    },
+    {
+      "source": "/(wp-content|wp-includes)/(.*)\\.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(wp-content/themes|wp-content/plugins|wp-includes)/(.*)\\.(jpg|jpeg|png|gif|webp|svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
+  ]
+}

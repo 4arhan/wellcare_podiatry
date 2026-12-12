@@ -17,13 +17,148 @@
       "permanent": true
     },
     {
-      "source": "/sitemap.xml",
-      "destination": "/wp-sitemap.xml",
+      "source": "/services/restorative-bliss/",
+      "destination": "/services/general-foot-care/",
+      "permanent": true
+    },
+    {
+      "source": "/services/pediatric-dentistry/",
+      "destination": "/services/diabetic-foot-care/",
+      "permanent": true
+    },
+    {
+      "source": "/services/whitening-boost/",
+      "destination": "/services/ingrown-toenail-care/",
+      "permanent": true
+    },
+    {
+      "source": "/services/wisdom-tooth-extraction/",
+      "destination": "/services/skin-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/services/gum-care/",
+      "destination": "/services/nail-conditions/",
+      "permanent": true
+    },
+    {
+      "source": "/services/emergency-dentistry/",
+      "destination": "/services/foot-and-ankle-pain/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ortho-solutions/",
+      "destination": "/services/orthotics-and-supportive-devices/",
+      "permanent": true
+    },
+    {
+      "source": "/doctors/",
+      "destination": "/our-team/",
+      "permanent": true
+    },
+    {
+      "source": "/cmsms_doctor/fatima/",
+      "destination": "/our-team/fatima/",
+      "permanent": true
+    },
+    {
+      "source": "/cmsms_doctor/fasheha-bavabahurudeen/",
+      "destination": "/our-team/fasheha-bavabahurudeen/",
+      "permanent": true
+    },
+    {
+      "source": "/cmsms_doctor/tasneem-kamoni/",
+      "destination": "/our-team/tasneem-kamoni/",
+      "permanent": true
+    },
+    {
+      "source": "/appointment-page/",
+      "destination": "/book-appointment/",
+      "permanent": true
+    },
+    {
+      "source": "/contacts/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/__trashed/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/cmsms_doctor_services/:slug/",
+      "destination": "/our-team/",
+      "permanent": true
+    },
+    {
+      "source": "/cmsms_doctor_services/",
+      "destination": "/our-team/",
+      "permanent": true
+    },
+    {
+      "source": "/cmsms_doctor/",
+      "destination": "/our-team/",
+      "permanent": true
+    },
+    {
+      "source": "/service_category/:slug/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/service_category/",
+      "destination": "/services/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
       "permanent": true
     },
     {
       "source": "/sitemap_index.xml",
-      "destination": "/wp-sitemap.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/home/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/",
+      "destination": "/#about",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us/",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/appointment/",
+      "destination": "/book-appointment/",
+      "permanent": true
+    },
+    {
+      "source": "/book/",
+      "destination": "/book-appointment/",
+      "permanent": true
+    },
+    {
+      "source": "/team/",
+      "destination": "/our-team/",
+      "permanent": true
+    },
+    {
+      "source": "/wp-sitemap-:rest",
+      "destination": "/sitemap.xml",
       "permanent": true
     },
     {
@@ -51,119 +186,11 @@
       "has": [
         {
           "type": "query",
-          "key": "p",
-          "value": "1398"
-        }
-      ],
-      "destination": "/2024/01/11/what-is-the-importance-of-emergency-dentist-services/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "1399"
-        }
-      ],
-      "destination": "/2024/01/10/5-signs-your-child-should-see-a-pediatric-dentist/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "1400"
-        }
-      ],
-      "destination": "/2024/01/12/do-dental-implants-make-you-look-younger/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "1401"
-        }
-      ],
-      "destination": "/2024/01/13/why-it-is-important-to-repair-a-chipped-tooth/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "1402"
-        }
-      ],
-      "destination": "/2024/01/08/a-complete-guide-for-eating-after-dental-implants/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "1403"
-        }
-      ],
-      "destination": "/2024/01/07/root-canals-most-important-facts-you-should-know/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "1404"
-        }
-      ],
-      "destination": "/2024/01/05/7-most-popular-cosmetic-dentistry-treatments/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "1405"
-        }
-      ],
-      "destination": "/2024/01/04/keeping-kids-teeth-healthy-in-3-easy-steps/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "1406"
-        }
-      ],
-      "destination": "/2024/01/02/clear-aligner-braces-vs-traditional-braces/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
           "key": "page_id",
           "value": "1575"
         }
       ],
-      "destination": "/contacts/",
+      "destination": "/contact/",
       "permanent": true
     },
     {
@@ -175,7 +202,7 @@
           "value": "1575"
         }
       ],
-      "destination": "/contacts/",
+      "destination": "/contact/",
       "permanent": true
     },
     {
@@ -187,7 +214,7 @@
           "value": "2975"
         }
       ],
-      "destination": "/cmsms_doctor/tasneem-kamoni/",
+      "destination": "/our-team/tasneem-kamoni/",
       "permanent": true
     },
     {
@@ -199,7 +226,7 @@
           "value": "2980"
         }
       ],
-      "destination": "/cmsms_doctor/fasheha-bavabahurudeen/",
+      "destination": "/our-team/fasheha-bavabahurudeen/",
       "permanent": true
     },
     {
@@ -211,7 +238,7 @@
           "value": "28672"
         }
       ],
-      "destination": "/services/ortho-solutions/",
+      "destination": "/services/orthotics-and-supportive-devices/",
       "permanent": true
     },
     {
@@ -223,7 +250,7 @@
           "value": "28673"
         }
       ],
-      "destination": "/services/emergency-dentistry/",
+      "destination": "/services/foot-and-ankle-pain/",
       "permanent": true
     },
     {
@@ -235,7 +262,7 @@
           "value": "28674"
         }
       ],
-      "destination": "/services/gum-care/",
+      "destination": "/services/nail-conditions/",
       "permanent": true
     },
     {
@@ -247,7 +274,7 @@
           "value": "28675"
         }
       ],
-      "destination": "/services/wisdom-tooth-extraction/",
+      "destination": "/services/skin-conditions/",
       "permanent": true
     },
     {
@@ -259,7 +286,7 @@
           "value": "28676"
         }
       ],
-      "destination": "/services/whitening-boost/",
+      "destination": "/services/ingrown-toenail-care/",
       "permanent": true
     },
     {
@@ -271,7 +298,7 @@
           "value": "28677"
         }
       ],
-      "destination": "/services/pediatric-dentistry/",
+      "destination": "/services/diabetic-foot-care/",
       "permanent": true
     },
     {
@@ -283,79 +310,7 @@
           "value": "28678"
         }
       ],
-      "destination": "/services/restorative-bliss/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "28714"
-        }
-      ],
-      "destination": "/product/toothpaste/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "28715"
-        }
-      ],
-      "destination": "/product/electric-toothbrush/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "28718"
-        }
-      ],
-      "destination": "/product/face-mask/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "28719"
-        }
-      ],
-      "destination": "/product/toothpaste-with-charcoal/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "28720"
-        }
-      ],
-      "destination": "/product/essential-floss/",
-      "permanent": true
-    },
-    {
-      "source": "/",
-      "has": [
-        {
-          "type": "query",
-          "key": "p",
-          "value": "28721"
-        }
-      ],
-      "destination": "/product/smart-floss/",
+      "destination": "/services/general-foot-care/",
       "permanent": true
     },
     {
@@ -391,7 +346,7 @@
           "value": "29213"
         }
       ],
-      "destination": "/doctors/",
+      "destination": "/our-team/",
       "permanent": true
     },
     {
@@ -403,7 +358,7 @@
           "value": "29213"
         }
       ],
-      "destination": "/doctors/",
+      "destination": "/our-team/",
       "permanent": true
     },
     {
@@ -415,7 +370,7 @@
           "value": "30970"
         }
       ],
-      "destination": "/appointment-page/",
+      "destination": "/book-appointment/",
       "permanent": true
     },
     {
@@ -427,7 +382,7 @@
           "value": "30970"
         }
       ],
-      "destination": "/appointment-page/",
+      "destination": "/book-appointment/",
       "permanent": true
     },
     {
@@ -439,7 +394,7 @@
           "value": "32861"
         }
       ],
-      "destination": "/__trashed/",
+      "destination": "/contact/",
       "permanent": true
     },
     {
@@ -451,7 +406,7 @@
           "value": "32861"
         }
       ],
-      "destination": "/__trashed/",
+      "destination": "/contact/",
       "permanent": true
     },
     {
@@ -463,7 +418,7 @@
           "value": "33090"
         }
       ],
-      "destination": "/cmsms_doctor/fatima/",
+      "destination": "/our-team/fatima/",
       "permanent": true
     }
   ],
@@ -478,11 +433,46 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
         }
       ]
     },
     {
-      "source": "/wp-content/uploads/(.*)\\.(jpg|jpeg|png|gif|webp|svg|ico)",
+      "source": "/assets/css/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)\\.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)\\.(jpg|jpeg|png|gif|webp|avif|svg|ico)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=10368000"
+        }
+      ]
+    },
+    {
+      "source": "/wp-content/uploads/(.*)\\.(jpg|jpeg|png|gif|webp|avif|svg|ico)",
       "headers": [
         {
           "key": "Cache-Control",

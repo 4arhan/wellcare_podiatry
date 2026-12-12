@@ -1,24 +1,48 @@
-# Wellcare Podiatry website (static copy)
+# Wellcare Podiatry website
 
-This is a complete copy of wellcarepodiatry.com.au as plain files, so it can be hosted on Vercel without WordPress. Every page keeps the same address it had on WordPress.
+The website for wellcarepodiatry.com.au as plain files, hosted on Vercel without WordPress. It started as an exact copy of the WordPress site and was then cleaned up, sped up and prepared for search engines.
 
 ## What is in here
 
 | Path | What it is |
 | --- | --- |
-| `public/` | The website: 64 pages plus the "page not found" page, and every image, stylesheet, script and font they use. Pages are `public/<address>/index.html`. |
-| `public/static-site.js` | Small script that stands in for WordPress in the browser: sends the forms to `/api/form`, runs the blog search, and shows a notice on shop buttons. |
+| `public/` | The website: 15 pages plus the "page not found" page, and every image, stylesheet, script and font they use. Pages are `public/<address>/index.html`. |
+| `public/assets/` | Files made for this version: the stylesheets (`css/`), resized photos (`img/`), the pictures shown when a page is shared (`og/`), the logo mark and `site.js`. |
+| `public/assets/site.js` | Small script that stands in for WordPress in the browser: sends the forms to `/api/form` and loads Google Analytics. |
+| `public/sitemap.xml`, `public/robots.txt` | The list of pages for search engines. |
 | `api/form.js` | Receives the appointment and contact forms and emails them to the clinic. |
 | `api/_forms.json` | The field names and labels of each form. |
-| `vercel.json` | Hosting settings: redirects from old WordPress-style links, caching. |
+| `vercel.json` | Hosting settings: redirects from the old WordPress addresses, caching. |
 
 There is no build step. What is in `public/` is exactly what gets served.
+
+## Pages
+
+| Page | Address | Address on WordPress (redirects here) |
+| --- | --- | --- |
+| Home | `/` | `/` |
+| Services | `/services/` | `/services/` |
+| Routine/General Care | `/services/general-foot-care/` | `/services/restorative-bliss/` |
+| Diabetes Care | `/services/diabetic-foot-care/` | `/services/pediatric-dentistry/` |
+| Ingrown Toenail Care | `/services/ingrown-toenail-care/` | `/services/whitening-boost/` |
+| Dermatological Conditions | `/services/skin-conditions/` | `/services/wisdom-tooth-extraction/` |
+| Nail Conditions | `/services/nail-conditions/` | `/services/gum-care/` |
+| Foot and Ankle Pain Management | `/services/foot-and-ankle-pain/` | `/services/emergency-dentistry/` |
+| Supportive Devices/Aids | `/services/orthotics-and-supportive-devices/` | `/services/ortho-solutions/` |
+| Our Team | `/our-team/` | `/doctors/` |
+| Fatima | `/our-team/fatima/` | `/cmsms_doctor/fatima/` |
+| Fasheha | `/our-team/fasheha-bavabahurudeen/` | `/cmsms_doctor/fasheha-bavabahurudeen/` |
+| Tasneem | `/our-team/tasneem-kamoni/` | `/cmsms_doctor/tasneem-kamoni/` |
+| Book an Appointment | `/book-appointment/` | `/appointment-page/` |
+| Contact | `/contact/` | `/contacts/` |
+
+The old addresses redirect permanently, so existing links and search results keep working.
 
 ## Putting it on Vercel
 
 1. In Vercel choose **Add New → Project** and import this GitHub repository.
 2. Leave every setting as it is (framework "Other") and press **Deploy**.
-3. Open the preview address Vercel gives you and check the site.
+3. Open the preview address Vercel gives you and check the site. Preview addresses are not shown in search results; only the real domain is.
 
 ### Make the forms send email
 
@@ -36,40 +60,59 @@ Until this is done the forms show "our online form is not available right now" w
    | `FORM_SUCCESS_MESSAGE` | optional: the thank-you text visitors see |
    | `FORM_WEBHOOK_URL` | optional: also send each enquiry as JSON to this address (Zapier, Make, Slack workflow and so on) |
 
-4. Redeploy, then send a test from the Contacts page.
+4. Redeploy, then send a test from the Contact page and from the Book an Appointment page.
 
 ### Point the domain at Vercel
 
 1. In Vercel open **Project → Settings → Domains** and add `wellcarepodiatry.com.au` and `www.wellcarepodiatry.com.au`. Vercel shows the DNS records it needs.
 2. The domain's DNS is currently managed inside the Namecheap hosting account (nameservers `dns1/dns2.namecheaphosting.com`). Change the website records there (cPanel → Zone Editor) to the ones Vercel shows.
 3. **Leave the MX and other mail records alone.** Email runs on Microsoft 365 and is not affected by moving the website.
-4. **Do not cancel the Namecheap hosting while it still holds the DNS.** Cancelling it removes the DNS zone, which would stop email as well as the website. Either keep it, or first move DNS elsewhere (for example to Vercel or the domain registrar) and recreate every record there, including the mail records.
+4. **Do not cancel the Namecheap hosting while it still holds the DNS.** Cancelling it removes the DNS zone, which would stop email as well as the website. Either keep it, or first move DNS elsewhere (for example to Vercel or the domain registrar) and recreate every record there.
 
 Vercel issues a new security certificate for the domain automatically once DNS points to it.
+
+## Getting found on Google
+
+The pages are prepared for search engines, but ranking also depends on things outside this repository. Once the site is live on the real domain:
+
+1. **Google Search Console** ([search.google.com/search-console](https://search.google.com/search-console)): add `wellcarepodiatry.com.au`, verify it, and submit `https://wellcarepodiatry.com.au/sitemap.xml`. This is how Google learns about the new page addresses quickly.
+2. **Google Business Profile** ([google.com/business](https://www.google.com/business/)): create or claim the profile as a business that visits customers (a service-area business), list the suburbs you visit, and use the same name, phone number and website as on this site. For "podiatrist near me" searches this matters more than anything on the website.
+3. **Reviews**: ask happy clients to leave a Google review on that profile.
+4. **Social accounts**: the footer icons were removed because they opened the theme maker's accounts. If the clinic has its own Facebook or Instagram page, add the links back.
+
+## What changed compared with the WordPress site
+
+**Removed**
+- The theme's leftover demo content: nine dental blog posts, the toothpaste shop, their category and tag pages, the author page and a duplicate Contacts page. Their addresses now show the "page not found" page.
+- WordPress-only features that had nothing behind them: blog search, comments, shop buttons, RSS feeds, login. `/feed/`, `/wp-admin/` and `/wp-login.php` redirect to the home page.
+
+**Fixed**
+- "Book a Visit" buttons that opened the theme maker's demo site now open `/book-appointment/`.
+- Phone buttons that used a broken link now start a call (`tel:+61452284141`); email addresses are links.
+- Footer menu items that pointed to pages that did not exist now point to real pages.
+- The logo text read "Wellcare Podiarty"; it now reads "Wellcare Podiatry".
+- On tablets the header was wider than the screen, so the menu button was off-screen and "Book a Visit" was cut off. Both are visible now.
+- On phones a bar with **Call** and **Book a Visit** stays at the bottom of the screen.
+
+**Added for search engines**
+- A title and description written for each page, one main heading per page, and descriptions (alt text) on images.
+- Structured data that tells search engines this is a podiatry business that visits homes, which services it offers and where, who the team are, and the questions and answers on each page.
+- `sitemap.xml`, `robots.txt`, and a picture and summary for when a page is shared on social media or in a message.
+- An "Areas We Visit" section and extra questions and answers (suburbs, NDIS / Home Care Package / Medicare, cost, how to book). **These were written from facts already on the site; please read them and correct anything that is not right.**
+
+**Made faster**
+- Each page loaded 30 to 46 stylesheets (about 3.3 MB). It now loads two or three (about 0.5 to 0.7 MB) that contain only the rules the pages use.
+- Scripts that did nothing on this site were removed (slider, shop, emoji).
+- Photos are served in the size the screen needs and load as the visitor scrolls. The team photos went from about 500 to 700 KB each to between 7 and 72 KB, depending on the screen.
+- **Google Analytics** (`GT-KDQ5LD52`) now starts when the visitor first scrolls, taps or moves the mouse, or 3.5 seconds after the page has loaded, instead of delaying the page. A visitor who leaves within a few seconds without touching the page is not counted.
+
+**Forms** work the same for visitors, but are sent by `api/form.js` instead of the Forminator plugin. Submissions are emailed only; they are not stored anywhere.
 
 ## Editing the site
 
 - Each page is an ordinary HTML file. The header and footer are repeated in every page, so a change to them is a find-and-replace across `public/**/index.html`.
-- Images live in `public/wp-content/uploads/`.
-- Stylesheets and scripts are cached by browsers for 30 days and images for 120 days. Links to them end in `?ver=...`; when you change one of those files, change that number in the pages that use it so visitors get the new version straight away.
-
-## What changed compared with WordPress
-
-- **Forms** work the same for visitors, but are sent by `api/form.js` instead of the Forminator plugin. Submissions are emailed only; they are not stored anywhere.
-- **Blog comments**: the "leave a reply" form was removed from the blog posts, because there is no WordPress to receive comments.
-- **Shop**: product pages are kept, but "Add to cart" shows a notice that online ordering is not available.
-- **Search** box on the blog pages shows results in a panel on the same page.
-- **RSS feeds, the WordPress login and admin** are gone. `/feed/`, `/wp-admin/` and `/wp-login.php` redirect to the home page.
-- **Google Analytics / Site Kit tag** (`GT-KDQ5LD52`) is kept in every page.
-- The media library's automatically generated thumbnail sizes that no page uses were left out. Every image a page shows, and every original upload, is included.
-
-## Carried over exactly as on the live site (worth fixing)
-
-These were already on the WordPress site and were copied unchanged:
-
-- Some **"Book a Visit" buttons** open the theme maker's demo site (`dentissimo.cmsmasters.net`) instead of the clinic's appointment page.
-- The **Facebook, Instagram and Twitter icons** in the footer open the theme maker's accounts, not the clinic's.
-- Some **phone buttons** use a broken link (`http://+61452284141` instead of `tel:+61452284141`), so tapping them does not start a call.
-- Footer menu items **Home, About Us and Price Guide** point to pages that do not exist (`/?page_id=...`). They were "not found" on WordPress; here they open the home page.
-- The logo text reads **"Wellcare Podiarty"**.
-- **Leftover theme demo content** is still published: nine dental blog posts under `/2024/01/`, a toothpaste shop under `/shop/` and `/product/`, their category and tag pages, and `/__trashed/` (a duplicate of the Contacts page).
+- When you change a page's title, address or questions, change them in the `<script type="application/ld+json">` block at the top of that page too, and in `public/sitemap.xml` if the address changes.
+- Original images live in `public/wp-content/uploads/`. Resized copies of the photos are in `public/assets/img/`; if you replace a photo, replace its resized copies as well (same file names).
+- **Stylesheets** are in `public/assets/css/`. Every page links a shared one (`base.…css`) and one for that page; pages with a form link a third one for the form. Their names end in a fingerprint and browsers keep them for a year, so after changing one, save it under a new name and update the links in the pages. For small additions it is simpler to add a new stylesheet and link it from the pages.
+- The stylesheets contain only the rules the current pages use. If you add something new and it looks unstyled, the complete original stylesheets (and every removed page) are in this repository's history at commit `29f2ddf`, the exact copy of the WordPress site.
+- Other scripts are cached by browsers for 30 days and images for 120 days.

@@ -183,6 +183,23 @@
         document.documentElement.classList.toggle('wcp-at-footer', entries[0].isIntersecting);
       }, { rootMargin: '0px 0px -80px 0px' }).observe(foot);
     }
+    // Contact page map: pointing at (or tapping) a suburb in the list or on the map highlights it in both.
+    var areas = document.querySelector('.wcp-areas');
+    if (areas) {
+      var showSuburb = function (id) {
+        var marked = areas.querySelectorAll('[data-s]');
+        for (var k = 0; k < marked.length; k++) marked[k].classList.toggle('is-on', id !== null && marked[k].getAttribute('data-s') === id);
+        areas.classList.toggle('has-on', id !== null);
+      };
+      var pickSuburb = function (e) {
+        var hit = e.target && e.target.closest ? e.target.closest('[data-s]') : null;
+        if (hit) showSuburb(hit.getAttribute('data-s'));
+        else if (e.type === 'click') showSuburb(null);
+      };
+      areas.addEventListener('pointerover', pickSuburb);
+      areas.addEventListener('click', pickSuburb);
+      areas.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') showSuburb(null); });
+    }
     var years = document.querySelectorAll('.wcp-year');
     for (var y = 0; y < years.length; y++) years[y].textContent = String(new Date().getFullYear());
   });

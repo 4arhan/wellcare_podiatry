@@ -8,8 +8,10 @@ The website for wellcarepodiatry.com.au as plain files, hosted on Vercel without
 | --- | --- |
 | `public/` | The website: 15 pages plus the "page not found" page, and every image, stylesheet, script and font they use. Pages are `public/<address>/index.html`. |
 | `public/assets/` | Files made for this version: the stylesheets (`css/`), resized photos (`img/`), the pictures shown when a page is shared (`og/`), the logo mark and `site.js`. |
-| `public/assets/site.js` | Small script that stands in for WordPress in the browser: sends the forms to `/api/form`, loads Google Analytics and makes the service and team cards clickable. |
-| `public/assets/css/site-ui.…css` | The look of the footer and a few small touches, written for this version (not from the WordPress theme). |
+| `public/assets/site.js` | Small script that stands in for WordPress in the browser: sends the forms to `/api/form`, loads Google Analytics and makes the service and team cards clickable, and highlights a suburb on the contact page map. |
+| `public/assets/css/site-ui.…css` | The look of the footer, of every form and a few small touches, written for this version (not from the WordPress theme). |
+| `public/assets/css/contact-ui.…css` | The look of the contact page: the contact panel, the message form card and the Western Suburbs map. |
+| `public/assets/img/western-suburbs.…svg` | The background of the Western Suburbs map (land, bay, rivers, council boundaries). |
 | `public/sitemap.xml`, `public/robots.txt` | The list of pages for search engines. |
 | `api/form.js` | Receives the appointment and contact forms and emails them to the clinic. |
 | `api/_forms.json` | The field names and labels of each form. |
@@ -98,8 +100,11 @@ The pages are prepared for search engines, but ranking also depends on things ou
 **Redesigned**
 - The footer is new on every page: a "Book a Visit" and phone call-out, the logo and introduction, the funding types the clinic works with, links to every page and service, phone and email, and the suburbs visited. On phones it stacks into one readable column; the old one squeezed the introduction into a narrow strip and let the email run off the screen.
 - The whole of a service or team card can be clicked, not only its small button, and service cards lift slightly under the mouse.
-- Headings break into lines of even length, questions that wrap onto two lines have room between the lines, and small form labels on phones are larger (12px, were 10px).
+- Headings break into lines of even length, and questions that wrap onto two lines have room between the lines.
 - The floating "back to top" button fades out over the footer, where it used to cover the copyright line.
+- The contact page is new. A panel with phone, email and a link to the booking page sits beside the message form. Below it, one map titled "Western Suburbs" shows all twelve suburbs as numbered areas next to a numbered list; pointing at (or tapping) a suburb in the list or on the map highlights it in both. It replaces the twelve small map pictures, which are still in `public/wp-content/uploads/`. "Other Suburbs" reads "Available on bulk request. Call or email to enquire."
+- Every form (the message form and the appointment form on 13 pages) has a new look: larger fields with icons, clear labels, a styled drop-down list, a full-width send button, and coloured banners for "sent" and "could not send". What the forms ask and where they send it is unchanged.
+- A form keeps its space while the page loads, so the content below it no longer jumps when the form appears.
 
 **Added for search engines**
 - A title and description written for each page, one main heading per page, and descriptions (alt text) on images.
@@ -117,7 +122,8 @@ The pages are prepared for search engines, but ranking also depends on things ou
 
 ## Editing the site
 
-- Each page is an ordinary HTML file. The header and footer are repeated in every page, so a change to them is a find-and-replace across `public/**/index.html`. The footer is the `<footer class="wcp-footer">` block near the end of each page; its styles are in `public/assets/css/site-ui.…css`.
+- Each page is an ordinary HTML file. The header and footer are repeated in every page, so a change to them is a find-and-replace across `public/**/index.html`. The footer is the `<footer class="wcp-footer">` block near the end of each page; its styles are in `public/assets/css/site-ui.…css`, which also holds the look of the forms (the block that starts with the comment `forms (contact and appointment, every page)`).
+- **Contact page map.** The suburbs are in `public/contact/index.html`, between `<!--wcp-contact-->` and `<!--/wcp-contact-->`. Each suburb appears three times with the same number in `data-s`: a shape (`<path>`), a numbered marker (`wcp-map__pin`) and a line in the list (`wcp-areas__list`). To change the "Other Suburbs" wording, edit the sentence under that heading. Adding a suburb needs a new shape and marker position, so it is more than a text edit. The map is drawn from OpenStreetMap data; the credit line "Map data © OpenStreetMap contributors" on the map must stay.
 - When you change a page's title, address or questions, change them in the `<script type="application/ld+json">` block at the top of that page too, and in `public/sitemap.xml` if the address changes.
 - Original images live in `public/wp-content/uploads/`. Resized copies of the photos are in `public/assets/img/`; if you replace a photo, replace its resized copies as well (same file names).
 - **Stylesheets** are in `public/assets/css/`. Every page links a shared one (`base.…css`), one for that page and `site-ui.…css` (footer and small touches); pages with a form link one more for the form. Their names end in a fingerprint and browsers keep them for a year, so after changing one, save it under a new name and update the links in the pages. For small additions it is simpler to add a new stylesheet and link it from the pages.

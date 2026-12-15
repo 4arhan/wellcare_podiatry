@@ -1,0 +1,183 @@
+/* Wellcare Podiatry – contact page: "get in touch" section and the Western Suburbs map.
+   Written for this version of the site (not from the WordPress theme). */
+#cmsmasters_body .wcp-c {
+  --c-ink: #14262d; --c-text: #55686e; --c-teal: #004a5e; --c-pale: #cbf2fe; --c-line: #dfe9ec;
+  box-sizing: border-box; max-width: 1680px; margin: 90px auto 0; padding: 0 40px; color: var(--c-text); font-size: 17px; line-height: 1.6;
+}
+#cmsmasters_body .wcp-c *, #cmsmasters_body .wcp-c *::before, #cmsmasters_body .wcp-c *::after { box-sizing: border-box; }
+#cmsmasters_body .wcp-c :where(p, ul, ol, li, h2, h3) { margin: 0; padding: 0; border: 0; background: none; list-style: none; }
+#cmsmasters_body .wcp-c :where(li)::before { content: none; }
+#cmsmasters_body .wcp-c svg { display: block; fill: none; stroke: currentColor; }
+#cmsmasters_body .wcp-c .wcp-c__eyebrow { font-size: 13px; line-height: 1.4; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--c-text); }
+#cmsmasters_body .wcp-c .wcp-c__title { margin: 14px 0 0; padding: 0; font-size: clamp(32px, 3.4vw, 50px); line-height: 1.08; font-weight: 400; letter-spacing: -.01em; color: var(--c-ink); text-wrap: balance; }
+
+/* ---- get in touch ---------------------------------------------------------------- */
+#cmsmasters_body .wcp-contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; }
+#cmsmasters_body .wcp-contact__info {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 60px 52px; border-radius: 40px; color: rgba(255, 255, 255, .84);
+  background: radial-gradient(120% 90% at 100% 0%, #1b6a80 0%, rgba(27, 106, 128, 0) 55%), linear-gradient(160deg, #00566d 0%, #004a5e 45%, #003b4c 100%);
+}
+#cmsmasters_body .wcp-contact__info::before, #cmsmasters_body .wcp-contact__info::after { content: ""; position: absolute; border: 1px solid rgba(203, 242, 254, .16); border-radius: 50%; pointer-events: none; }
+#cmsmasters_body .wcp-contact__info::before { width: 520px; height: 520px; right: -230px; top: -280px; }
+#cmsmasters_body .wcp-contact__info::after { width: 320px; height: 320px; right: -130px; top: -180px; }
+#cmsmasters_body .wcp-contact__info > * { position: relative; z-index: 1; }
+#cmsmasters_body .wcp-contact__info .wcp-c__eyebrow { color: var(--c-pale); }
+#cmsmasters_body .wcp-contact__info .wcp-c__title { color: #fff; }
+#cmsmasters_body .wcp-contact__lead { max-width: 46ch; margin-top: 18px; }
+#cmsmasters_body .wcp-contact__lead a { color: #fff; font-weight: 600; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 3px; }
+#cmsmasters_body .wcp-contact__ways { display: grid; gap: 12px; margin-top: 34px; }
+#cmsmasters_body .wcp-contact__ways a {
+  display: flex; align-items: center; gap: 16px; padding: 15px 18px; border: 1px solid rgba(255, 255, 255, .15); border-radius: 20px; background: rgba(255, 255, 255, .08);
+  color: #fff; text-decoration: none; transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+#cmsmasters_body .wcp-contact__ways a:hover { border-color: rgba(255, 255, 255, .34); background: rgba(255, 255, 255, .15); transform: translateY(-1px); }
+#cmsmasters_body .wcp-contact__ways a:focus-visible { outline: 3px solid var(--c-pale); outline-offset: 3px; }
+#cmsmasters_body .wcp-contact__ico { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--c-pale); color: var(--c-teal); }
+#cmsmasters_body .wcp-contact__ico svg { width: 22px; height: 22px; }
+#cmsmasters_body .wcp-contact__txt { min-width: 0; flex: 1 1 auto; }
+#cmsmasters_body .wcp-contact__txt span { display: block; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .74); }
+#cmsmasters_body .wcp-contact__txt strong { display: block; margin-top: 2px; font-size: 18px; line-height: 1.35; font-weight: 500; color: #fff; overflow-wrap: anywhere; }
+#cmsmasters_body .wcp-contact__go { flex: none; width: 20px; height: 20px; opacity: .7; transition: transform .18s ease, opacity .18s ease; }
+#cmsmasters_body .wcp-contact__ways a:hover .wcp-contact__go { opacity: 1; transform: translateX(4px); }
+#cmsmasters_body .wcp-contact__for { margin-top: auto; padding-top: 40px; }
+#cmsmasters_body .wcp-contact__for .wcp-c__eyebrow { font-size: 12px; color: rgba(255, 255, 255, .74); }
+#cmsmasters_body .wcp-contact__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+#cmsmasters_body .wcp-contact__tags li { padding: 6px 13px; border: 1px solid rgba(255, 255, 255, .26); border-radius: 999px; font-size: 13px; line-height: 1.4; color: rgba(255, 255, 255, .9); }
+
+#cmsmasters_body .wcp-contact__card { display: flex; flex-direction: column; justify-content: center; padding: 60px 56px; border: 1px solid var(--c-line); border-radius: 40px; background: #fff; box-shadow: 0 40px 80px -52px rgba(0, 60, 76, .4); }
+#cmsmasters_body .wcp-contact__card h3 { font-size: clamp(26px, 2.3vw, 34px); line-height: 1.15; font-weight: 400; letter-spacing: -.01em; color: var(--c-ink); }
+#cmsmasters_body .wcp-contact__card > p { margin-top: 10px; font-size: 16px; }
+#cmsmasters_body .wcp-contact__card .elementor-widget-cmsmasters-forminator { width: 100%; max-width: none; margin: 30px 0 0; padding: 0; }
+#cmsmasters_body#cmsmasters_body .wcp-contact__card .forminator-ui.forminator-custom-form.forminator_ajax .forminator-textarea { min-height: 190px !important; }
+
+/* ---- western suburbs ------------------------------------------------------------- */
+#cmsmasters_body .wcp-areas { margin-top: 110px; scroll-margin-top: 30px; }
+#cmsmasters_body .wcp-areas__head { max-width: 760px; margin: 0 auto 46px; text-align: center; }
+#cmsmasters_body .wcp-areas__head p:last-child { margin-top: 16px; }
+#cmsmasters_body .wcp-areas__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto 1fr; grid-template-areas: "map list" "map other"; gap: 24px; align-items: start; }
+#cmsmasters_body .wcp-map { grid-area: map; }
+#cmsmasters_body .wcp-areas__card { grid-area: list; }
+#cmsmasters_body .wcp-areas__other { grid-area: other; }
+
+#cmsmasters_body .wcp-map { position: relative; overflow: hidden; border: 1px solid var(--c-line); border-radius: 40px; background: #eef4f6; box-shadow: 0 40px 80px -52px rgba(0, 60, 76, .4); }
+#cmsmasters_body .wcp-map__stage { position: relative; width: 100%; aspect-ratio: 1200 / 972; }
+#cmsmasters_body .wcp-map__stage > img, #cmsmasters_body .wcp-map__stage > svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; }
+#cmsmasters_body .wcp-map__stage path { fill: #0b5d73; fill-opacity: .94; stroke: #fff; stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; transition: fill .18s ease, fill-opacity .18s ease; }
+#cmsmasters_body .wcp-areas.has-on .wcp-map__stage path { fill-opacity: .6; }
+#cmsmasters_body .wcp-areas .wcp-map__stage path.is-on { fill: #0e86a6; fill-opacity: 1; }
+#cmsmasters_body .wcp-map__pin {
+  position: absolute; z-index: 1; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgba(0, 40, 52, .35);
+  color: var(--c-teal); font-size: 13px; line-height: 28px; font-weight: 700; text-align: center; cursor: default; transition: transform .18s ease, background-color .18s ease;
+}
+#cmsmasters_body .wcp-map__pin.is-on { z-index: 3; background: var(--c-pale); transform: scale(1.2); }
+#cmsmasters_body .wcp-map__pin.is-on::after {
+  content: attr(data-name); position: absolute; left: 50%; bottom: calc(100% + 7px); transform: translateX(-50%) scale(.834); transform-origin: 50% 100%; padding: 5px 11px; border-radius: 9px;
+  background: #00303d; color: #fff; font-size: 13px; line-height: 1.4; font-weight: 600; white-space: nowrap; pointer-events: none;
+}
+#cmsmasters_body .wcp-map__water, #cmsmasters_body .wcp-map__city { position: absolute; font-size: 11px; line-height: 1.3; letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
+#cmsmasters_body .wcp-map__water { left: 74%; top: 86%; transform: translate(-50%, -50%); color: #4c93aa; font-style: italic; }
+#cmsmasters_body .wcp-map__city { transform: translate(-100%, -50%); padding-right: 16px; color: #62767c; letter-spacing: .14em; }
+#cmsmasters_body .wcp-map__city::after { content: ""; position: absolute; right: 0; top: 50%; width: 9px; height: 9px; margin-top: -5px; border: 2px solid #62767c; border-radius: 50%; background: #fff; }
+#cmsmasters_body .wcp-map__tag { position: absolute; left: 22px; top: 22px; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: 18px; background: rgba(255, 255, 255, .94); box-shadow: 0 10px 30px -12px rgba(0, 40, 52, .4); }
+#cmsmasters_body .wcp-map__tag i { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; background: var(--c-teal); color: #fff; }
+#cmsmasters_body .wcp-map__tag i svg { width: 20px; height: 20px; }
+#cmsmasters_body .wcp-map__tag strong { display: block; font-size: 17px; line-height: 1.25; font-weight: 600; color: var(--c-ink); }
+#cmsmasters_body .wcp-map__tag span { display: block; font-size: 13px; line-height: 1.35; color: var(--c-text); }
+#cmsmasters_body .wcp-map__credit { position: absolute; right: 14px; bottom: 12px; z-index: 2; padding: 3px 9px; border-radius: 8px; background: rgba(255, 255, 255, .86); font-size: 11px; line-height: 1.5; color: #4d6168; }
+#cmsmasters_body .wcp-map__credit a { color: inherit; text-decoration: underline; }
+
+#cmsmasters_body .wcp-areas__side { display: contents; }
+#cmsmasters_body .wcp-areas__card { padding: 44px 40px; border: 1px solid var(--c-line); border-radius: 40px; background: #f4f8f9; }
+#cmsmasters_body .wcp-areas__cardhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+#cmsmasters_body .wcp-areas__card h3, #cmsmasters_body .wcp-areas__other h3 { font-size: 26px; line-height: 1.2; font-weight: 400; letter-spacing: -.01em; color: var(--c-ink); }
+#cmsmasters_body .wcp-areas__count { flex: none; padding: 5px 13px; border-radius: 999px; background: var(--c-pale); font-size: 13px; line-height: 1.4; font-weight: 600; color: #00303d; }
+#cmsmasters_body .wcp-areas__list { display: grid; grid-auto-flow: column; grid-template-rows: repeat(6, auto); grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin-top: 24px; }
+#cmsmasters_body .wcp-areas__list li { display: flex; align-items: center; gap: 12px; padding: 9px 12px 9px 10px; border: 1px solid var(--c-line); border-radius: 16px; background: #fff; font-size: 17px; line-height: 1.3; color: var(--c-ink); cursor: default; transition: border-color .18s ease, box-shadow .18s ease; }
+#cmsmasters_body .wcp-areas__list li i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--c-teal); color: #fff; font-size: 13px; line-height: 30px; font-weight: 600; font-style: normal; text-align: center; transition: background-color .18s ease; }
+#cmsmasters_body .wcp-areas__list li.is-on { border-color: #0e86a6; box-shadow: 0 10px 22px -12px rgba(0, 60, 76, .5); }
+#cmsmasters_body .wcp-areas__list li.is-on i { background: #0e86a6; }
+#cmsmasters_body .wcp-areas__other { display: flex; align-items: flex-start; gap: 18px; padding: 34px 36px; border-radius: 34px; background: linear-gradient(135deg, #cbf2fe 0%, #e6f9ff 100%); color: #1d4350; }
+#cmsmasters_body .wcp-areas__other > i { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 15px; background: var(--c-teal); color: #fff; }
+#cmsmasters_body .wcp-areas__other > i svg { width: 22px; height: 22px; }
+#cmsmasters_body .wcp-areas__other h3 { font-size: 24px; color: #00303d; }
+#cmsmasters_body .wcp-areas__other p { margin-top: 6px; font-size: 16px; line-height: 1.55; }
+#cmsmasters_body .wcp-areas__acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+#cmsmasters_body .wcp-areas__acts a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 9px 18px; border-radius: 13px; background: var(--c-teal); color: #fff; font-size: 15px; line-height: 1.4; font-weight: 600; text-decoration: none; transition: background-color .18s ease, transform .18s ease; }
+#cmsmasters_body .wcp-areas__acts a + a { background: #fff; color: var(--c-teal); }
+#cmsmasters_body .wcp-areas__acts a:hover { transform: translateY(-1px); background: #00607a; color: #fff; }
+#cmsmasters_body .wcp-areas__acts a:focus-visible { outline: 3px solid var(--c-teal); outline-offset: 3px; }
+#cmsmasters_body .wcp-areas__acts svg { width: 17px; height: 17px; }
+#cmsmasters_body .wcp-c + .wcp-c:last-of-type, #cmsmasters_body .wcp-areas { margin-bottom: 30px; }
+
+@media (max-width: 1320px) {
+  /* laptops: map with "other suburbs" under it on the left, the full list on the right */
+  #cmsmasters_body .wcp-areas__grid { grid-template-areas: "map list" "other list"; align-items: stretch; }
+  #cmsmasters_body .wcp-map { align-self: start; }
+  #cmsmasters_body .wcp-areas__card { padding: 34px 28px; }
+  #cmsmasters_body .wcp-areas__list { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 20px; }
+  #cmsmasters_body .wcp-areas__list li { padding: 7px 12px 7px 8px; font-size: 16px; }
+  #cmsmasters_body .wcp-areas__other { padding: 30px 28px; align-items: center; }
+}
+@media (max-width: 1180px) {
+  #cmsmasters_body .wcp-map__pin { width: 24px; height: 24px; margin: -12px 0 0 -12px; font-size: 12px; line-height: 24px; }
+  #cmsmasters_body .wcp-c { margin-top: 70px; padding: 0 30px; }
+  #cmsmasters_body .wcp-contact__info, #cmsmasters_body .wcp-contact__card { padding: 46px 34px; }
+  #cmsmasters_body .wcp-contact__for { padding-top: 34px; }
+  #cmsmasters_body .wcp-areas { margin-top: 84px; }
+}
+@media (min-width: 901px) and (max-width: 1040px) {
+  /* narrow two-column map: the label becomes a header strip so it never covers a marker */
+  #cmsmasters_body .wcp-map { display: flex; flex-direction: column; }
+  #cmsmasters_body .wcp-map__tag { position: static; order: -1; gap: 10px; padding: 12px 16px; border-radius: 0; border-bottom: 1px solid var(--c-line); background: #fff; box-shadow: none; }
+  #cmsmasters_body .wcp-map__tag i { width: 34px; height: 34px; border-radius: 11px; }
+  #cmsmasters_body .wcp-map__tag strong { font-size: 16px; }
+}
+@media (max-width: 900px) {
+  #cmsmasters_body .wcp-contact__grid, #cmsmasters_body .wcp-areas__grid { grid-template-columns: minmax(0, 1fr); }
+  #cmsmasters_body .wcp-areas__grid { grid-template-rows: none; grid-template-areas: "map" "list" "other"; }
+  #cmsmasters_body .wcp-contact__info, #cmsmasters_body .wcp-contact__card { padding: 48px 40px; }
+  #cmsmasters_body .wcp-map__pin { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 13px; line-height: 28px; }
+  #cmsmasters_body .wcp-areas__card { padding: 40px 36px; }
+  #cmsmasters_body .wcp-areas__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; }
+  #cmsmasters_body .wcp-areas__other { align-items: flex-start; }
+}
+@media (max-width: 767px) {
+  #cmsmasters_body .wcp-c { margin-top: 50px; padding: 0 20px; font-size: 16px; }
+  #cmsmasters_body .wcp-contact__grid, #cmsmasters_body .wcp-areas__grid { gap: 16px; }
+  #cmsmasters_body .wcp-contact__info, #cmsmasters_body .wcp-contact__card { padding: 36px 24px; border-radius: 30px; }
+  #cmsmasters_body .wcp-contact__ways { margin-top: 26px; }
+  #cmsmasters_body .wcp-contact__ways a { gap: 13px; padding: 13px 14px; border-radius: 18px; }
+  #cmsmasters_body .wcp-contact__ico { width: 44px; height: 44px; border-radius: 14px; }
+  #cmsmasters_body .wcp-contact__txt strong { font-size: 15.5px; }
+  #cmsmasters_body .wcp-contact__go { display: none; }
+  #cmsmasters_body .wcp-contact__card .elementor-widget-cmsmasters-forminator { margin-top: 24px; }
+  #cmsmasters_body .wcp-areas { margin-top: 64px; }
+  #cmsmasters_body .wcp-areas__head { margin-bottom: 30px; }
+  #cmsmasters_body .wcp-map { border-radius: 30px; }
+  /* phones: zoom in on the suburbs so the markers have room */
+  #cmsmasters_body .wcp-map__stage { width: 124%; margin-left: -6%; }
+  #cmsmasters_body .wcp-map__pin { width: 21px; height: 21px; margin: -10.5px 0 0 -10.5px; font-size: 11px; line-height: 21px; }
+  #cmsmasters_body .wcp-map { display: flex; flex-direction: column; }
+  #cmsmasters_body .wcp-map__tag { position: static; order: -1; gap: 10px; padding: 12px 14px; border-radius: 0; border-bottom: 1px solid var(--c-line); background: #fff; box-shadow: none; }
+  #cmsmasters_body .wcp-map__tag i { width: 34px; height: 34px; border-radius: 11px; }
+  #cmsmasters_body .wcp-map__tag strong { font-size: 15px; }
+  #cmsmasters_body .wcp-map__tag span { font-size: 12px; }
+  #cmsmasters_body .wcp-map__city { display: none; }
+  #cmsmasters_body .wcp-map__water { left: 67%; top: 88%; font-size: 10px; }
+  #cmsmasters_body .wcp-map__credit { right: 8px; bottom: 8px; }
+  #cmsmasters_body .wcp-areas__card { padding: 30px 18px 24px; border-radius: 30px; }
+  #cmsmasters_body .wcp-areas__cardhead { padding: 0 6px; }
+  #cmsmasters_body .wcp-areas__card h3 { font-size: 23px; }
+  #cmsmasters_body .wcp-areas__list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 18px; }
+  #cmsmasters_body .wcp-areas__list li { gap: 9px; padding: 7px 8px 7px 7px; border-radius: 14px; font-size: 15px; }
+  #cmsmasters_body .wcp-areas__list li i { width: 26px; height: 26px; font-size: 12px; line-height: 26px; }
+  #cmsmasters_body .wcp-areas__other { padding: 28px 24px; border-radius: 28px; flex-direction: column; gap: 14px; }
+  #cmsmasters_body .wcp-areas__acts a { flex: 1 1 auto; justify-content: center; }
+}
+@media (max-width: 359px) {
+  #cmsmasters_body .wcp-areas__list { grid-template-columns: minmax(0, 1fr); }
+  #cmsmasters_body .wcp-map__pin { width: 18px; height: 18px; margin: -9px 0 0 -9px; font-size: 10px; line-height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cmsmasters_body .wcp-c a, #cmsmasters_body .wcp-c path, #cmsmasters_body .wcp-map__pin, #cmsmasters_body .wcp-contact__go, #cmsmasters_body .wcp-areas__list li { transition: none; }
+}

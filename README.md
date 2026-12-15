@@ -8,7 +8,8 @@ The website for wellcarepodiatry.com.au as plain files, hosted on Vercel without
 | --- | --- |
 | `public/` | The website: 15 pages plus the "page not found" page, and every image, stylesheet, script and font they use. Pages are `public/<address>/index.html`. |
 | `public/assets/` | Files made for this version: the stylesheets (`css/`), resized photos (`img/`), the pictures shown when a page is shared (`og/`), the logo mark and `site.js`. |
-| `public/assets/site.js` | Small script that stands in for WordPress in the browser: sends the forms to `/api/form` and loads Google Analytics. |
+| `public/assets/site.js` | Small script that stands in for WordPress in the browser: sends the forms to `/api/form`, loads Google Analytics and makes the service and team cards clickable. |
+| `public/assets/css/site-ui.…css` | The look of the footer and a few small touches, written for this version (not from the WordPress theme). |
 | `public/sitemap.xml`, `public/robots.txt` | The list of pages for search engines. |
 | `api/form.js` | Receives the appointment and contact forms and emails them to the clinic. |
 | `api/_forms.json` | The field names and labels of each form. |
@@ -40,9 +41,9 @@ The old addresses redirect permanently, so existing links and search results kee
 
 ## Putting it on Vercel
 
-1. In Vercel choose **Add New → Project** and import this GitHub repository.
-2. Leave every setting as it is (framework "Other") and press **Deploy**.
-3. Open the preview address Vercel gives you and check the site. Preview addresses are not shown in search results; only the real domain is.
+This is already done: the Vercel project `wellcare-podiatry` is connected to this GitHub repository and serves the site at `https://wellcare-podiatry.vercel.app`. Every push to the branch `claude/inspiring-brahmagupta-h5my7x` is deployed there automatically, with no settings to change (framework "Other", no build step).
+
+That address is public. Every page names `wellcarepodiatry.com.au` as its official address, so search engines are told to list the real domain, not the `vercel.app` one.
 
 ### Make the forms send email
 
@@ -94,6 +95,12 @@ The pages are prepared for search engines, but ranking also depends on things ou
 - On tablets the header was wider than the screen, so the menu button was off-screen and "Book a Visit" was cut off. Both are visible now.
 - On phones a bar with **Call** and **Book a Visit** stays at the bottom of the screen.
 
+**Redesigned**
+- The footer is new on every page: a "Book a Visit" and phone call-out, the logo and introduction, the funding types the clinic works with, links to every page and service, phone and email, and the suburbs visited. On phones it stacks into one readable column; the old one squeezed the introduction into a narrow strip and let the email run off the screen.
+- The whole of a service or team card can be clicked, not only its small button, and service cards lift slightly under the mouse.
+- Headings break into lines of even length, questions that wrap onto two lines have room between the lines, and small form labels on phones are larger (12px, were 10px).
+- The floating "back to top" button fades out over the footer, where it used to cover the copyright line.
+
 **Added for search engines**
 - A title and description written for each page, one main heading per page, and descriptions (alt text) on images.
 - Structured data that tells search engines this is a podiatry business that visits homes, which services it offers and where, who the team are, and the questions and answers on each page.
@@ -101,7 +108,7 @@ The pages are prepared for search engines, but ranking also depends on things ou
 - An "Areas We Visit" section and extra questions and answers (suburbs, NDIS / Home Care Package / Medicare, cost, how to book). **These were written from facts already on the site; please read them and correct anything that is not right.**
 
 **Made faster**
-- Each page loaded 30 to 46 stylesheets (about 3.3 MB). It now loads two or three (about 0.5 to 0.7 MB) that contain only the rules the pages use.
+- Each page loaded 30 to 46 stylesheets (about 3.3 MB). It now loads three or four (about 0.5 to 0.7 MB) that contain only the rules the pages use.
 - Scripts that did nothing on this site were removed (slider, shop, emoji).
 - Photos are served in the size the screen needs and load as the visitor scrolls. The team photos went from about 500 to 700 KB each to between 7 and 72 KB, depending on the screen.
 - **Google Analytics** (`GT-KDQ5LD52`) now starts when the visitor first scrolls, taps or moves the mouse, or 3.5 seconds after the page has loaded, instead of delaying the page. A visitor who leaves within a few seconds without touching the page is not counted.
@@ -110,9 +117,9 @@ The pages are prepared for search engines, but ranking also depends on things ou
 
 ## Editing the site
 
-- Each page is an ordinary HTML file. The header and footer are repeated in every page, so a change to them is a find-and-replace across `public/**/index.html`.
+- Each page is an ordinary HTML file. The header and footer are repeated in every page, so a change to them is a find-and-replace across `public/**/index.html`. The footer is the `<footer class="wcp-footer">` block near the end of each page; its styles are in `public/assets/css/site-ui.…css`.
 - When you change a page's title, address or questions, change them in the `<script type="application/ld+json">` block at the top of that page too, and in `public/sitemap.xml` if the address changes.
 - Original images live in `public/wp-content/uploads/`. Resized copies of the photos are in `public/assets/img/`; if you replace a photo, replace its resized copies as well (same file names).
-- **Stylesheets** are in `public/assets/css/`. Every page links a shared one (`base.…css`) and one for that page; pages with a form link a third one for the form. Their names end in a fingerprint and browsers keep them for a year, so after changing one, save it under a new name and update the links in the pages. For small additions it is simpler to add a new stylesheet and link it from the pages.
+- **Stylesheets** are in `public/assets/css/`. Every page links a shared one (`base.…css`), one for that page and `site-ui.…css` (footer and small touches); pages with a form link one more for the form. Their names end in a fingerprint and browsers keep them for a year, so after changing one, save it under a new name and update the links in the pages. For small additions it is simpler to add a new stylesheet and link it from the pages.
 - The stylesheets contain only the rules the current pages use. If you add something new and it looks unstyled, the complete original stylesheets (and every removed page) are in this repository's history at commit `29f2ddf`, the exact copy of the WordPress site.
 - Other scripts are cached by browsers for 30 days and images for 120 days.

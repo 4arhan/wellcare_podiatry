@@ -164,6 +164,25 @@
         }
       }
     }
+    // Service and team cards: a click anywhere on the card follows the card's own link.
+    var cards = document.querySelectorAll('.wcp-click');
+    for (var n = 0; n < cards.length; n++) {
+      cards[n].addEventListener('click', function (e) {
+        if (e.defaultPrevented || e.button !== 0 || e.target.closest('a, button, input, select, textarea')) return;
+        if (window.getSelection && String(window.getSelection())) return;
+        var go = this.querySelector('a[href^="/"]');
+        if (!go) return;
+        if (e.metaKey || e.ctrlKey) window.open(go.href, '_blank', 'noopener');
+        else window.location.href = go.href;
+      });
+    }
+    // The floating "back to top" button fades out while the footer is on screen.
+    var foot = document.querySelector('.wcp-footer');
+    if (foot && window.IntersectionObserver) {
+      new window.IntersectionObserver(function (entries) {
+        document.documentElement.classList.toggle('wcp-at-footer', entries[0].isIntersecting);
+      }, { rootMargin: '0px 0px -80px 0px' }).observe(foot);
+    }
     var years = document.querySelectorAll('.wcp-year');
     for (var y = 0; y < years.length; y++) years[y].textContent = String(new Date().getFullYear());
   });

@@ -82,7 +82,12 @@
 .wcp-footer .wcp-footer__icon { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; background: rgba(203, 242, 254, .12); color: var(--wcp-f-accent); flex: none; }
 .wcp-footer .wcp-footer__icon svg { width: 17px; height: 17px; }
 .wcp-footer .wcp-footer__heading--gap { margin-top: 30px; }
-.wcp-footer .wcp-footer__areas { font-size: 14px; line-height: 1.7; color: var(--wcp-f-soft); }
+.wcp-footer ul.wcp-footer__areas { display: flex; flex-wrap: wrap; gap: 2px 0; margin: 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.7; color: var(--wcp-f-soft); }
+.wcp-footer .wcp-footer__areas li { margin: 0; padding: 0; border: 0; background: none; white-space: nowrap; }
+.wcp-footer .wcp-footer__areas li::before { content: none; }
+.wcp-footer .wcp-footer__areas li:not(:last-child)::after { content: "\00b7"; margin: 0 7px; opacity: .7; }
+.wcp-footer .wcp-footer__areas a { display: inline-block; padding: 3px 0; color: inherit; text-decoration: none; }
+.wcp-footer .wcp-footer__areas a:hover, .wcp-footer .wcp-footer__areas a[aria-current] { color: var(--wcp-f-accent); }
 .wcp-footer a.wcp-footer__more { display: inline-block; margin-top: 10px; padding: 4px 0; font-size: 14px; font-weight: 700; color: var(--wcp-f-ink); }
 
 /* closing line */
@@ -147,8 +152,6 @@ html.wcp-at-footer #cmsmasters_body .elementor-element.elementor-element-2ab9340
 }
 
 /* ---- footer suburb list: the separator stays with its suburb, never starts a line */
-.wcp-footer .wcp-footer__areas span { white-space: nowrap; }
-.wcp-footer .wcp-footer__areas span:not(:last-child)::after { content: "\00a0\00b7"; opacity: .7; }
 
 /* ---- FAQ questions: room between the lines when a question wraps ----------------- */
 #cmsmasters_body .elementor-widget-cmsmasters-toggles__title-link { line-height: 1.3; }
@@ -308,6 +311,46 @@ html.wcp-at-footer #cmsmasters_body .elementor-element.elementor-element-2ab9340
   #cmsmasters_body .wcp-steps .wcp-steps__item p { margin-top: 6px; }
 }
 @media (max-width: 767px) { #cmsmasters_body .wcp-steps { padding: 0 20px; } }
+
+/* ---- homepage: quick facts under the opening picture, and the steps section ------------ */
+/* the strip sets the spacing between the opening picture and the introduction itself, the same at every width */
+#cmsmasters_body .elementor-element.elementor-element-4b54d03 { margin-bottom: 0 !important; }
+#cmsmasters_body .wcp-facts { box-sizing: border-box; max-width: 1680px; margin: 28px auto 110px; padding: 0 40px; }
+#cmsmasters_body .wcp-facts *, #cmsmasters_body .wcp-facts *::before { box-sizing: border-box; }
+#cmsmasters_body .wcp-facts ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; padding: 10px 14px; border: 1px solid #dde6e9; border-radius: 30px; background: #fff; box-shadow: 0 30px 60px -48px rgba(0, 60, 76, .45); list-style: none; }
+#cmsmasters_body .wcp-facts li { display: flex; align-items: center; gap: 16px; margin: 0; padding: 18px 22px; border: 0; background: none; }
+#cmsmasters_body .wcp-facts li::before { content: none; }
+#cmsmasters_body .wcp-facts li + li { border-left: 1px solid #e6edef; }
+#cmsmasters_body .wcp-facts .wcp-facts__ico { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: #e3f5fc; color: #004a5e; }
+#cmsmasters_body .wcp-facts .wcp-facts__ico svg { display: block; width: 23px; height: 23px; fill: none; stroke: currentColor; }
+#cmsmasters_body .wcp-facts p { margin: 0; padding: 0; min-width: 0; }
+#cmsmasters_body .wcp-facts strong { display: block; font-size: 18px; line-height: 1.3; font-weight: 500; color: #14262d; }
+#cmsmasters_body .wcp-facts p span { display: block; margin-top: 2px; font-size: 15px; line-height: 1.45; color: #55686e; }
+#cmsmasters_body .wcp-facts a { color: #004a5e; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 1180px) {
+  #cmsmasters_body .wcp-facts { margin: 24px auto 84px; padding: 0 30px; }
+  #cmsmasters_body .wcp-facts ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #cmsmasters_body .wcp-facts li:nth-child(3) { border-left: 0; }
+  #cmsmasters_body .wcp-facts li:nth-child(n+3) { border-top: 1px solid #e6edef; }
+}
+@media (max-width: 767px) {
+  #cmsmasters_body .wcp-facts { margin: 16px auto 64px; padding: 0 20px; }
+  #cmsmasters_body .wcp-facts ul { grid-template-columns: minmax(0, 1fr); padding: 6px 8px; border-radius: 24px; }
+  #cmsmasters_body .wcp-facts li { padding: 14px 12px; }
+  #cmsmasters_body .wcp-facts li + li { border-left: 0; border-top: 1px solid #e6edef; }
+  #cmsmasters_body .wcp-facts .wcp-facts__ico { width: 44px; height: 44px; border-radius: 14px; }
+  #cmsmasters_body .wcp-facts strong { font-size: 17px; }
+}
+#cmsmasters_body .wcp-steps.wcp-steps--home { max-width: 1680px; margin-top: 120px; }
+@media (max-width: 1180px) { #cmsmasters_body .wcp-steps.wcp-steps--home { margin-top: 84px; } }
+@media (max-width: 767px) { #cmsmasters_body .wcp-steps.wcp-steps--home { margin-top: 64px; } }
+/* the "Areas" menu item added by hand follows the theme's own items */
+/* with five items the menu needs a little less air between them on smaller laptop screens, or it wraps */
+@media (min-width: 1181px) and (max-width: 1399px) {
+  #cmsmasters_body .elementor-element.elementor-element-637e5dcf .elementor-widget-cmsmasters-nav-menu__container-inner { margin-left: -8px; margin-right: -8px; }
+  #cmsmasters_body .elementor-element.elementor-element-637e5dcf .elementor-widget-cmsmasters-nav-menu__container-inner > li { margin-left: 8px; margin-right: 8px; }
+}
+#cmsmasters_body .wcp-menu-areas.current-menu-item > a { color: #004a5e; }
 
 /* ---- "page not found": a soft panel instead of bare text ---------------------------- */
 #cmsmasters_body .cmsmasters-main__outer:has(.cmsmasters-error-page) { padding-top: 50px; padding-bottom: 60px; }

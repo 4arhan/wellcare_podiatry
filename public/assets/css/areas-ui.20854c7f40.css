@@ -1,0 +1,137 @@
+/* Wellcare Podiatry – "Areas we visit" hub and the page for each suburb.
+   Written for this version of the site (not from the WordPress theme). Uses the .wcp-c base and the map from contact-ui. */
+#cmsmasters_body .wcp-a { padding-bottom: 40px; }
+#cmsmasters_body .wcp-a > .wcp-c:first-child { margin-top: 6px; }
+#cmsmasters_body .wcp-a h1 { margin: 0; padding: 0; }
+#cmsmasters_body .wcp-a a { text-decoration: none; }
+
+/* ---- opening panel ---------------------------------------------------------------- */
+#cmsmasters_body .wcp-ahero__panel {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px; align-items: end;
+  padding: 56px 60px 60px; border-radius: 40px; color: rgba(255, 255, 255, .86);
+  background: radial-gradient(120% 90% at 100% 0%, #1b6a80 0%, rgba(27, 106, 128, 0) 55%), linear-gradient(160deg, #00566d 0%, #004a5e 45%, #003b4c 100%);
+}
+#cmsmasters_body .wcp-ahero__panel::before, #cmsmasters_body .wcp-ahero__panel::after { content: ""; position: absolute; z-index: -1; border: 1px solid rgba(203, 242, 254, .16); border-radius: 50%; pointer-events: none; }
+#cmsmasters_body .wcp-ahero__panel::before { width: 640px; height: 640px; right: -260px; top: -340px; box-shadow: 0 0 0 110px rgba(203, 242, 254, .03); }
+#cmsmasters_body .wcp-ahero__panel::after { width: 380px; height: 380px; right: -130px; top: -210px; }
+#cmsmasters_body .wcp-ahero .wcp-crumbs { margin: 0 0 34px; }
+#cmsmasters_body .wcp-ahero .wcp-crumbs li { color: rgba(255, 255, 255, .78); }
+#cmsmasters_body .wcp-ahero .wcp-crumbs li + li::before { border-color: rgba(255, 255, 255, .5); }
+#cmsmasters_body .wcp-ahero .wcp-crumbs a { color: #cbf2fe; }
+#cmsmasters_body .wcp-ahero .wcp-crumbs [aria-current] { color: #fff; }
+#cmsmasters_body .wcp-ahero .wcp-c__eyebrow { color: #cbf2fe; }
+#cmsmasters_body .wcp-ahero h1 { margin-top: 16px; font-size: clamp(38px, 4.5vw, 68px); line-height: 1.04; font-weight: 400; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
+#cmsmasters_body .wcp-ahero__lead { max-width: 54ch; margin-top: 22px; font-size: 18px; line-height: 1.6; }
+#cmsmasters_body .wcp-ahero__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+#cmsmasters_body .wcp-a a.wcp-abtn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 26px; border: 1px solid rgba(203, 242, 254, .45); border-radius: 14px;
+  color: #fff; font-size: 16px; line-height: 1.3; font-weight: 600; transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+#cmsmasters_body .wcp-a a.wcp-abtn svg { flex: none; width: 18px; height: 18px; }
+#cmsmasters_body .wcp-a a.wcp-abtn:hover { border-color: #cbf2fe; background-color: rgba(203, 242, 254, .12); color: #fff; }
+#cmsmasters_body .wcp-a a.wcp-abtn--solid { border-color: #cbf2fe; background-color: #cbf2fe; color: #00303d; }
+#cmsmasters_body .wcp-a a.wcp-abtn--solid:hover { border-color: #fff; background-color: #fff; color: #00303d; transform: translateY(-1px); }
+#cmsmasters_body .wcp-a a.wcp-abtn:focus-visible { outline: 3px solid #cbf2fe; outline-offset: 3px; }
+#cmsmasters_body .wcp-ahero__facts { padding: 8px 28px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 28px; background: rgba(255, 255, 255, .07); }
+#cmsmasters_body .wcp-ahero__facts dl { margin: 0; padding: 0; }
+#cmsmasters_body .wcp-ahero__facts div { padding: 18px 0; }
+#cmsmasters_body .wcp-ahero__facts div + div { border-top: 1px solid rgba(255, 255, 255, .14); }
+#cmsmasters_body .wcp-ahero__facts dt { margin: 0; padding: 0; font-size: 12px; line-height: 1.4; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: #cbf2fe; }
+#cmsmasters_body .wcp-ahero__facts dd { margin: 5px 0 0; padding: 0; font-size: 18px; line-height: 1.4; font-weight: 500; color: #fff; }
+
+/* ---- section headings and card grids ----------------------------------------------- */
+#cmsmasters_body .wcp-ahead { max-width: 760px; margin: 0 auto 44px; text-align: center; }
+#cmsmasters_body .wcp-ahead p:last-child:not(.wcp-c__eyebrow) { margin-top: 16px; }
+#cmsmasters_body .wcp-agrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+#cmsmasters_body .wcp-acard {
+  position: relative; display: flex; flex-direction: column; padding: 30px 28px 26px; border: 1px solid var(--c-line); border-radius: 28px; background: #fff;
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+#cmsmasters_body .wcp-acard h3 { font-size: 22px; line-height: 1.25; font-weight: 500; letter-spacing: -.005em; color: var(--c-ink); }
+#cmsmasters_body .wcp-acard h3 a { color: inherit; }
+#cmsmasters_body .wcp-acard h3 a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+#cmsmasters_body .wcp-acard h3 a:focus-visible { outline: none; }
+#cmsmasters_body .wcp-acard:has(a:focus-visible) { outline: 3px solid var(--c-teal); outline-offset: 3px; }
+#cmsmasters_body .wcp-acard p { margin-top: 10px; font-size: 16px; line-height: 1.55; }
+#cmsmasters_body .wcp-acard__go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 20px; font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--c-teal); }
+#cmsmasters_body .wcp-acard__go svg { width: 16px; height: 16px; transition: transform .18s ease; }
+#cmsmasters_body .wcp-acard:has(a):hover { border-color: #b7d9e3; box-shadow: 0 24px 44px -30px rgba(0, 60, 76, .5); transform: translateY(-3px); }
+#cmsmasters_body .wcp-acard:has(a):hover .wcp-acard__go svg { transform: translateX(4px); }
+#cmsmasters_body .wcp-acard__ico { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 22px; border-radius: 17px; background: #e3f5fc; color: var(--c-teal); }
+#cmsmasters_body .wcp-acard__ico svg { width: 24px; height: 24px; }
+#cmsmasters_body .wcp-acard__num { display: grid; place-items: center; width: 40px; height: 40px; margin-bottom: 18px; border-radius: 50%; background: var(--c-teal); color: #fff; font-size: 15px; line-height: 1; font-weight: 600; }
+#cmsmasters_body .wcp-acard--dark {
+  border-color: transparent; color: rgba(255, 255, 255, .86);
+  background: radial-gradient(120% 90% at 100% 0%, #1b6a80 0%, rgba(27, 106, 128, 0) 55%), linear-gradient(160deg, #00566d 0%, #004a5e 45%, #003b4c 100%);
+}
+#cmsmasters_body .wcp-acard--dark h3, #cmsmasters_body .wcp-acard--dark .wcp-acard__go { color: #fff; }
+#cmsmasters_body .wcp-afund { padding-top: 84px; padding-bottom: 90px; max-width: none; background: linear-gradient(180deg, #f4f9fb 0%, #eef6f8 100%); }
+#cmsmasters_body .wcp-afund > * { max-width: 1600px; margin-left: auto; margin-right: auto; }
+#cmsmasters_body .wcp-afund > .wcp-ahead { max-width: 760px; }
+#cmsmasters_body .wcp-afund .wcp-acard { border-color: #dde9ed; }
+
+/* ---- map, steps and questions on these pages ---------------------------------------- */
+#cmsmasters_body .wcp-a .wcp-areas { margin-top: 100px; margin-bottom: 0; }
+#cmsmasters_body .wcp-a .wcp-steps { max-width: 1680px; margin-top: 100px; }
+#cmsmasters_body .wcp-afaq__list { display: grid; gap: 12px; max-width: 980px; margin: 0 auto; }
+#cmsmasters_body .wcp-afaq details { border: 1px solid #dde6e9; border-radius: 22px; background: #fff; transition: border-color .18s ease, background-color .18s ease; }
+#cmsmasters_body .wcp-afaq details[open] { border-color: #b7d9e3; background: #f5fafb; }
+#cmsmasters_body .wcp-afaq summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 26px; font-size: 20px; line-height: 1.35; font-weight: 500; color: var(--c-ink); cursor: pointer; list-style: none; }
+#cmsmasters_body .wcp-afaq summary::-webkit-details-marker { display: none; }
+#cmsmasters_body .wcp-afaq summary h3 { font: inherit; color: inherit; }
+#cmsmasters_body .wcp-afaq summary::after {
+  content: ""; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #e3f5fc center / 16px 16px no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004a5e' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+}
+#cmsmasters_body .wcp-afaq details[open] summary::after {
+  background-color: #004a5e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+}
+#cmsmasters_body .wcp-afaq summary:focus-visible { outline: 3px solid var(--c-teal); outline-offset: 3px; border-radius: 22px; }
+#cmsmasters_body .wcp-afaq__a { max-width: 74ch; padding: 0 26px 26px; }
+#cmsmasters_body .wcp-afaq__a a, #cmsmasters_body .wcp-ahead a, #cmsmasters_body .wcp-a .wcp-areas__head a { color: var(--c-teal); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 1320px) {
+  #cmsmasters_body .wcp-ahero__panel { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 36px; padding: 48px 44px 50px; }
+  #cmsmasters_body .wcp-agrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #cmsmasters_body .wcp-agrid--fund { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 1024px) {
+  #cmsmasters_body .wcp-ahero__panel { grid-template-columns: minmax(0, 1fr); align-items: start; padding: 44px 40px; }
+  #cmsmasters_body .wcp-ahero__facts dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  #cmsmasters_body .wcp-ahero__facts div + div { border-top: 0; }
+  #cmsmasters_body .wcp-ahero__facts div:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14); }
+  #cmsmasters_body .wcp-agrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #cmsmasters_body .wcp-afund { padding-top: 64px; padding-bottom: 70px; }
+  #cmsmasters_body .wcp-a .wcp-areas, #cmsmasters_body .wcp-a .wcp-steps { margin-top: 76px; }
+}
+@media (max-width: 767px) {
+  #cmsmasters_body .wcp-a > .wcp-c:first-child { margin-top: 0; }
+  #cmsmasters_body .wcp-ahero__panel { padding: 32px 24px 28px; border-radius: 30px; }
+  #cmsmasters_body .wcp-ahero .wcp-crumbs { margin-bottom: 26px; }
+  #cmsmasters_body .wcp-ahero__lead { font-size: 17px; }
+  #cmsmasters_body .wcp-ahero__acts { flex-direction: column; }
+  #cmsmasters_body .wcp-ahero__facts { padding: 4px 20px; border-radius: 22px; }
+  #cmsmasters_body .wcp-ahero__facts dl { grid-template-columns: minmax(0, 1fr); }
+  #cmsmasters_body .wcp-ahero__facts div { padding: 14px 0; }
+  #cmsmasters_body .wcp-ahero__facts div + div, #cmsmasters_body .wcp-ahero__facts div:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14); }
+  #cmsmasters_body .wcp-ahero__facts dd { font-size: 17px; }
+  #cmsmasters_body .wcp-ahead { margin-bottom: 30px; }
+  #cmsmasters_body .wcp-agrid, #cmsmasters_body .wcp-agrid--fund { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  #cmsmasters_body .wcp-agrid--subs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #cmsmasters_body .wcp-acard { padding: 24px 22px 22px; border-radius: 24px; }
+  #cmsmasters_body .wcp-acard h3 { font-size: 20px; }
+  #cmsmasters_body .wcp-acard__go { padding-top: 14px; }
+  #cmsmasters_body .wcp-agrid--subs .wcp-acard { padding: 18px 16px; }
+  #cmsmasters_body .wcp-agrid--subs .wcp-acard h3 { font-size: 18px; }
+  #cmsmasters_body .wcp-agrid--subs .wcp-acard p { font-size: 14px; }
+  #cmsmasters_body .wcp-agrid--subs .wcp-acard__num { width: 34px; height: 34px; margin-bottom: 12px; font-size: 14px; }
+  #cmsmasters_body .wcp-afund { padding-top: 50px; padding-bottom: 56px; }
+  #cmsmasters_body .wcp-a .wcp-areas, #cmsmasters_body .wcp-a .wcp-steps { margin-top: 60px; }
+  #cmsmasters_body .wcp-afaq summary { padding: 18px 18px 18px 20px; font-size: 18px; gap: 14px; }
+  #cmsmasters_body .wcp-afaq summary::after { width: 34px; height: 34px; }
+  #cmsmasters_body .wcp-afaq__a { padding: 0 20px 22px; }
+}
+@media (max-width: 359px) { #cmsmasters_body .wcp-agrid--subs { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { #cmsmasters_body .wcp-acard, #cmsmasters_body .wcp-acard__go svg, #cmsmasters_body .wcp-a a.wcp-abtn, #cmsmasters_body .wcp-afaq details { transition: none; } }
+@media print { #cmsmasters_body .wcp-ahero__panel { background: none; color: #14262d; } #cmsmasters_body .wcp-ahero h1 { color: #14262d; } }

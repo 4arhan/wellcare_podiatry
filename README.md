@@ -6,7 +6,7 @@ The website for wellcarepodiatry.com.au as plain files, hosted on Vercel without
 
 | Path | What it is |
 | --- | --- |
-| `public/` | The website: 15 pages plus the "page not found" page, and every image, stylesheet, script and font they use. Pages are `public/<address>/index.html`. |
+| `public/` | The website: 28 pages plus the "page not found" page, and every image, stylesheet, script and font they use. Pages are `public/<address>/index.html`. |
 | `public/assets/` | Files made for this version: the stylesheets (`css/`), resized photos (`img/`), the pictures shown when a page is shared (`og/`), the logo mark and `site.js`. |
 | `public/assets/site.js` | Small script that stands in for WordPress in the browser: sends the forms to `/api/form`, loads Google Analytics and makes the service and team cards clickable, and highlights a suburb on the contact page map. |
 | `public/assets/css/site-ui.…css` | The look of the footer, of every form and a few small touches, written for this version (not from the WordPress theme). |
@@ -38,6 +38,8 @@ There is no build step. What is in `public/` is exactly what gets served.
 | Tasneem | `/our-team/tasneem-kamoni/` | `/cmsms_doctor/tasneem-kamoni/` |
 | Book an Appointment | `/book-appointment/` | `/appointment-page/` |
 | Contact | `/contact/` | `/contacts/` |
+| Areas We Visit | `/areas/` | new |
+| One page per suburb (12) | `/areas/werribee/`, `/areas/point-cook/`, … | new |
 
 The old addresses redirect permanently, so existing links and search results keep working.
 
@@ -83,6 +85,13 @@ The pages are prepared for search engines, but ranking also depends on things ou
 3. **Reviews**: ask happy clients to leave a Google review on that profile.
 4. **Social accounts**: the footer icons were removed because they opened the theme maker's accounts. If the clinic has its own Facebook or Instagram page, add the links back.
 
+**What a website can and cannot do for ranking.** No change to a website can guarantee first place. For searches with local intent ("podiatrist", "podiatrist near me") Google shows businesses close to the person searching, so:
+
+- **In the suburbs you visit** the site is built to compete: each suburb has its own page ("Mobile Podiatrist Werribee", "Mobile Podiatrist Point Cook", …) linked from every page. The Google Business Profile and its reviews decide the map results.
+- **Elsewhere in Melbourne** you compete with clinics nearer the searcher. Adding suburbs you are genuinely willing to visit (as service areas on the Business Profile, and as pages here) is what extends your reach.
+- **In Sydney or other cities** a Melbourne home-visit service will not appear for local searches, and the site should not claim to serve places it does not. The way to be found everywhere is helpful articles that answer foot-health questions ("how to care for diabetic feet at home", "when to see a podiatrist for an ingrown toenail"). They need to be written or checked by your podiatrists.
+- **Links from other websites** (GPs, NDIS and aged-care provider directories, local community sites, the Australian Podiatry Association listing) raise every page's standing.
+
 ## What changed compared with the WordPress site
 
 **Removed**
@@ -115,6 +124,7 @@ The pages are prepared for search engines, but ranking also depends on things ou
 - **Booking page:** a "What happens next" section with three steps under the form.
 - **"Page not found" page:** the number and message sit in a pale panel.
 - Sections fade in gently as they scroll into view. Visitors whose device is set to reduce motion, and anyone with scripts switched off, see everything straight away.
+- **Homepage:** a strip of four quick facts under the opening picture (home visits, 12 suburbs, funding types, clear pricing) and a "How a home visit works" section with the three booking steps.
 - "Back to top" now links to the top of the page itself (`#top`), so it still works with the header fixed in place.
 
 **Text written for the redesign** (from facts already on the site; **please read and correct anything that is not right**): the footer heading "Foot care that comes to you."; the services card ("Not sure which service you need? Tell us what is troubling your feet and we will be in touch to arrange your home visit."); and the three booking steps ("Send your request", "We get in touch", "We come to you").
@@ -125,6 +135,8 @@ The pages are prepared for search engines, but ranking also depends on things ou
 - A title and description written for each page, one main heading per page, and descriptions (alt text) on images.
 - Structured data that tells search engines this is a podiatry business that visits homes, which services it offers and where, who the team are, and the questions and answers on each page.
 - `sitemap.xml`, `robots.txt`, and a picture and summary for when a page is shared on social media or in a message.
+- **A page for each of the 12 suburbs** (`/areas/werribee/` and so on) and an **Areas We Visit** page (`/areas/`) that links to them all. Each suburb page says which services, clients and booking steps apply there, shows the suburb on the map, lists nearby suburbs and answers common questions. They are linked from the menu ("Areas"), the footer and the suburb list beside the map, and are in `sitemap.xml`. **The wording reuses facts already on the site; the postcode and council area of each suburb were added from general knowledge. Please read one or two and correct anything that is not right.**
+- The main heading of the services page now reads "Podiatry Services at Home" (was "Services") and the team page "Our Podiatry Team" (was "Our Team").
 - An "Areas We Visit" section and extra questions and answers (suburbs, NDIS / Home Care Package / Medicare, cost, how to book). **These were written from facts already on the site; please read them and correct anything that is not right.**
 
 **Made faster**
@@ -140,10 +152,13 @@ The pages are prepared for search engines, but ranking also depends on things ou
 - Each page is an ordinary HTML file. The header and footer are repeated in every page, so a change to them is a find-and-replace across `public/**/index.html`. The footer is the `<footer class="wcp-footer">` block near the end of each page; its styles are in `public/assets/css/site-ui.…css`, which also holds the look of the forms (the block that starts with the comment `forms (contact and appointment, every page)`).
 - **Contact page map.** The suburbs are in `public/contact/index.html`, between `<!--wcp-contact-->` and `<!--/wcp-contact-->`. Each suburb appears three times with the same number in `data-s`: a shape (`<path>`), a numbered marker (`wcp-map__pin`) and a line in the list (`wcp-areas__list`). To change the "Other Suburbs" wording, edit the sentence under that heading. Adding a suburb needs a new shape and marker position, so it is more than a text edit. The map is drawn from OpenStreetMap data; the credit line "Map data © OpenStreetMap contributors" on the map must stay.
 - **Homepage map.** The same map is in `public/index.html` between `<!--wcp-home-areas-->` and `<!--/wcp-home-areas-->`; a change to a suburb has to be made in both pages. Its styles are in `public/assets/css/contact-ui.…css`, which both pages link.
+- **Suburb pages.** Each is its own file, `public/areas/<suburb>/index.html`, and they all follow the same layout. To add a suburb: copy one of these folders, replace the suburb's name, postcode and council throughout (including the `<script type="application/ld+json">` block and the page title and description), then add it to `public/areas/index.html`, to the suburb lists in the footer and beside the maps, and to `public/sitemap.xml`. Their styles are in `public/assets/css/areas-ui.…css`.
+- **Homepage strip and steps** are between `<!--wcp-facts-->` and `<!--wcp-home-steps-->` comments in `public/index.html`.
+- **Menu.** The "Areas" item was added by hand to the menu in every page (`class="… wcp-menu-areas"`), once in the top menu and once in the phone menu.
 - **Other blocks added by hand** are wrapped in comments so they are easy to find: `<!--wcp-svc-cta-->` (card at the end of `public/services/index.html`), `<!--wcp-crumbs-->` (the "Home > …" trail on service and team member pages) and `<!--wcp-steps-->` (the three steps in `public/book-appointment/index.html`). When a page's name changes, change its trail too.
 - The header that stays on screen, the question cards, icons, panels and the fade-in are in the "polish" part of `site-ui.…css`; the fade-in and the header's scrolled look are switched on by `public/assets/site.js`.
 - When you change a page's title, address or questions, change them in the `<script type="application/ld+json">` block at the top of that page too, and in `public/sitemap.xml` if the address changes.
 - Original images live in `public/wp-content/uploads/`. Resized copies of the photos are in `public/assets/img/`; if you replace a photo, replace its resized copies as well (same file names).
-- **Stylesheets** are in `public/assets/css/`. Every page links a shared one (`base.…css`), one for that page and `site-ui.…css` (footer, forms and the shared look); pages with a form link one more for the form, and the homepage and contact page link `contact-ui.…css`. Their names end in a fingerprint and browsers keep them for a year, so after changing one, save it under a new name and update the links in the pages. For small additions it is simpler to add a new stylesheet and link it from the pages.
+- **Stylesheets** are in `public/assets/css/`. Every page links a shared one (`base.…css`), one for that page and `site-ui.…css` (footer, forms and the shared look); pages with a form link one more for the form, the homepage, contact page and area pages link `contact-ui.…css` (the map), and the area pages link `areas-ui.…css`. Their names end in a fingerprint and browsers keep them for a year, so after changing one, save it under a new name and update the links in the pages. For small additions it is simpler to add a new stylesheet and link it from the pages.
 - The stylesheets contain only the rules the current pages use. If you add something new and it looks unstyled, the complete original stylesheets (and every removed page) are in this repository's history at commit `29f2ddf`, the exact copy of the WordPress site.
 - Other scripts are cached by browsers for 30 days and images for 120 days.

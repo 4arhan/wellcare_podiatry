@@ -191,14 +191,16 @@
         for (var k = 0; k < marked.length; k++) marked[k].classList.toggle('is-on', id !== null && marked[k].getAttribute('data-s') === id);
         areas.classList.toggle('has-on', id !== null);
       };
+      // a suburb's own page keeps that suburb highlighted when nothing else is pointed at
+      var homeSuburb = areas.getAttribute('data-home');
       var pickSuburb = function (e) {
         var hit = e.target && e.target.closest ? e.target.closest('[data-s]') : null;
         if (hit) showSuburb(hit.getAttribute('data-s'));
-        else if (e.type === 'click') showSuburb(null);
+        else if (e.type === 'click') showSuburb(homeSuburb);
       };
       areas.addEventListener('pointerover', pickSuburb);
       areas.addEventListener('click', pickSuburb);
-      areas.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') showSuburb(null); });
+      areas.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') showSuburb(homeSuburb); });
     }
     // the header gets a soft shadow once the page has been scrolled
     var root = document.documentElement, ticking = false;
@@ -208,7 +210,7 @@
     // blocks below the first screen rise into view the first time they are reached (not when the visitor prefers less motion)
     var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (window.IntersectionObserver && !calm) {
-      var blocks = document.querySelectorAll('.elementor-widget-cmsmasters-featured-box, .elementor-element-605d2ba section.e-con, .cmsmasters-blog__post, .wcp-svc-cta, .wcp-steps__item, .wcp-map, .wcp-areas__card, .wcp-areas__other, .wcp-contact__info, .wcp-contact__card, .elementor-widget-cmsmasters-toggles__list, .elementor-element-99bd393 > .e-con, .elementor-element-11269ae .e-con.e-child, .elementor-element-9d75383 .e-con.e-child');
+      var blocks = document.querySelectorAll('.elementor-widget-cmsmasters-featured-box, .elementor-element-605d2ba section.e-con, .cmsmasters-blog__post, .wcp-svc-cta, .wcp-steps__item, .wcp-acard, .wcp-afaq__list, .wcp-facts li, .wcp-map, .wcp-areas__card, .wcp-areas__other, .wcp-contact__info, .wcp-contact__card, .elementor-widget-cmsmasters-toggles__list, .elementor-element-99bd393 > .e-con, .elementor-element-11269ae .e-con.e-child, .elementor-element-9d75383 .e-con.e-child');
       var fold = window.innerHeight * 0.92, waiting = [];
       for (var q = 0; q < blocks.length; q++) {
         if (blocks[q].closest('.swiper, .swiper-container, .wcp-rv')) continue;

@@ -105,6 +105,21 @@ The pages are prepared for search engines, but ranking also depends on things ou
 - The contact page is new. A panel with phone, email and a link to the booking page sits beside the message form. Below it, one map titled "Western Suburbs" shows all twelve suburbs as numbered areas next to a numbered list; pointing at (or tapping) a suburb in the list or on the map highlights it in both. It replaces the twelve small map pictures, which are still in `public/wp-content/uploads/`. "Other Suburbs" reads "Available on bulk request. Call or email to enquire."
 - Every form (the message form and the appointment form on 13 pages) has a new look: larger fields with icons, clear labels, a styled drop-down list, a full-width send button, and coloured banners for "sent" and "could not send". What the forms ask and where they send it is unchanged.
 - A form keeps its space while the page loads, so the content below it no longer jumps when the form appears.
+- On computers the header stays at the top of the screen while scrolling, with a soft see-through background once the page has moved.
+- Questions and answers are shown as cards with a round plus / minus button.
+- The dark teal panels (homepage introduction, booking panels) have a soft gradient like the contact page.
+- **Homepage:** the three feature cards and the four "who we help" cards have icons, and the plain list of suburbs is replaced by the same "Western Suburbs" map as the contact page.
+- **Services page:** an eighth card at the end of the list ("Not sure which service you need?") with *Book a Visit* and the phone number.
+- **Each service page:** a "Home > Services > …" trail above the title, the current service highlighted in the side list, and ticks on the bullet lists.
+- **Team member pages:** a "Home > Our Team > …" trail, and the photo and details sit in one panel.
+- **Booking page:** a "What happens next" section with three steps under the form.
+- **"Page not found" page:** the number and message sit in a pale panel.
+- Sections fade in gently as they scroll into view. Visitors whose device is set to reduce motion, and anyone with scripts switched off, see everything straight away.
+- "Back to top" now links to the top of the page itself (`#top`), so it still works with the header fixed in place.
+
+**Text written for the redesign** (from facts already on the site; **please read and correct anything that is not right**): the footer heading "Foot care that comes to you."; the services card ("Not sure which service you need? Tell us what is troubling your feet and we will be in touch to arrange your home visit."); and the three booking steps ("Send your request", "We get in touch", "We come to you").
+
+**Wording to settle:** the contact page says other suburbs are "Available on bulk request"; the homepage, footer and the questions and answers say "upon request" / "on request".
 
 **Added for search engines**
 - A title and description written for each page, one main heading per page, and descriptions (alt text) on images.
@@ -113,7 +128,7 @@ The pages are prepared for search engines, but ranking also depends on things ou
 - An "Areas We Visit" section and extra questions and answers (suburbs, NDIS / Home Care Package / Medicare, cost, how to book). **These were written from facts already on the site; please read them and correct anything that is not right.**
 
 **Made faster**
-- Each page loaded 30 to 46 stylesheets (about 3.3 MB). It now loads three or four (about 0.5 to 0.7 MB) that contain only the rules the pages use.
+- Each page loaded 30 to 46 stylesheets (about 3.3 MB). It now loads three to five (about 0.5 to 0.7 MB) that contain only the rules the pages use.
 - Scripts that did nothing on this site were removed (slider, shop, emoji).
 - Photos are served in the size the screen needs and load as the visitor scrolls. The team photos went from about 500 to 700 KB each to between 7 and 72 KB, depending on the screen.
 - **Google Analytics** (`GT-KDQ5LD52`) now starts when the visitor first scrolls, taps or moves the mouse, or 3.5 seconds after the page has loaded, instead of delaying the page. A visitor who leaves within a few seconds without touching the page is not counted.
@@ -124,8 +139,11 @@ The pages are prepared for search engines, but ranking also depends on things ou
 
 - Each page is an ordinary HTML file. The header and footer are repeated in every page, so a change to them is a find-and-replace across `public/**/index.html`. The footer is the `<footer class="wcp-footer">` block near the end of each page; its styles are in `public/assets/css/site-ui.…css`, which also holds the look of the forms (the block that starts with the comment `forms (contact and appointment, every page)`).
 - **Contact page map.** The suburbs are in `public/contact/index.html`, between `<!--wcp-contact-->` and `<!--/wcp-contact-->`. Each suburb appears three times with the same number in `data-s`: a shape (`<path>`), a numbered marker (`wcp-map__pin`) and a line in the list (`wcp-areas__list`). To change the "Other Suburbs" wording, edit the sentence under that heading. Adding a suburb needs a new shape and marker position, so it is more than a text edit. The map is drawn from OpenStreetMap data; the credit line "Map data © OpenStreetMap contributors" on the map must stay.
+- **Homepage map.** The same map is in `public/index.html` between `<!--wcp-home-areas-->` and `<!--/wcp-home-areas-->`; a change to a suburb has to be made in both pages. Its styles are in `public/assets/css/contact-ui.…css`, which both pages link.
+- **Other blocks added by hand** are wrapped in comments so they are easy to find: `<!--wcp-svc-cta-->` (card at the end of `public/services/index.html`), `<!--wcp-crumbs-->` (the "Home > …" trail on service and team member pages) and `<!--wcp-steps-->` (the three steps in `public/book-appointment/index.html`). When a page's name changes, change its trail too.
+- The header that stays on screen, the question cards, icons, panels and the fade-in are in the "polish" part of `site-ui.…css`; the fade-in and the header's scrolled look are switched on by `public/assets/site.js`.
 - When you change a page's title, address or questions, change them in the `<script type="application/ld+json">` block at the top of that page too, and in `public/sitemap.xml` if the address changes.
 - Original images live in `public/wp-content/uploads/`. Resized copies of the photos are in `public/assets/img/`; if you replace a photo, replace its resized copies as well (same file names).
-- **Stylesheets** are in `public/assets/css/`. Every page links a shared one (`base.…css`), one for that page and `site-ui.…css` (footer and small touches); pages with a form link one more for the form. Their names end in a fingerprint and browsers keep them for a year, so after changing one, save it under a new name and update the links in the pages. For small additions it is simpler to add a new stylesheet and link it from the pages.
+- **Stylesheets** are in `public/assets/css/`. Every page links a shared one (`base.…css`), one for that page and `site-ui.…css` (footer, forms and the shared look); pages with a form link one more for the form, and the homepage and contact page link `contact-ui.…css`. Their names end in a fingerprint and browsers keep them for a year, so after changing one, save it under a new name and update the links in the pages. For small additions it is simpler to add a new stylesheet and link it from the pages.
 - The stylesheets contain only the rules the current pages use. If you add something new and it looks unstyled, the complete original stylesheets (and every removed page) are in this repository's history at commit `29f2ddf`, the exact copy of the WordPress site.
 - Other scripts are cached by browsers for 30 days and images for 120 days.

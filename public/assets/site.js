@@ -200,6 +200,36 @@
       areas.addEventListener('click', pickSuburb);
       areas.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') showSuburb(null); });
     }
+    // the header gets a soft shadow once the page has been scrolled
+    var root = document.documentElement, ticking = false;
+    var markScrolled = function () { ticking = false; root.classList.toggle('wcp-scrolled', window.pageYOffset > 8); };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(markScrolled); } }, { passive: true });
+    markScrolled();
+    // blocks below the first screen rise into view the first time they are reached (not when the visitor prefers less motion)
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (window.IntersectionObserver && !calm) {
+      var blocks = document.querySelectorAll('.elementor-widget-cmsmasters-featured-box, .elementor-element-605d2ba section.e-con, .cmsmasters-blog__post, .wcp-svc-cta, .wcp-steps__item, .wcp-map, .wcp-areas__card, .wcp-areas__other, .wcp-contact__info, .wcp-contact__card, .elementor-widget-cmsmasters-toggles__list, .elementor-element-99bd393 > .e-con, .elementor-element-11269ae .e-con.e-child, .elementor-element-9d75383 .e-con.e-child');
+      var fold = window.innerHeight * 0.92, waiting = [];
+      for (var q = 0; q < blocks.length; q++) {
+        if (blocks[q].closest('.swiper, .swiper-container, .wcp-rv')) continue;
+        if (blocks[q].getBoundingClientRect().top > fold) waiting.push(blocks[q]);
+      }
+      for (q = 0; q < waiting.length; q++) waiting[q].classList.add('wcp-rv');
+      if (waiting.length) {
+        var seen = new window.IntersectionObserver(function (entries) {
+          var order = 0;
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target, delay = order++ * 80;
+            seen.unobserve(el);
+            el.style.setProperty('--wcp-rv-d', delay + 'ms');
+            el.classList.add('wcp-rv-in');
+            window.setTimeout(function () { el.classList.remove('wcp-rv', 'wcp-rv-in'); el.style.removeProperty('--wcp-rv-d'); }, 900 + delay);
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+        for (q = 0; q < waiting.length; q++) seen.observe(waiting[q]);
+      }
+    }
     var years = document.querySelectorAll('.wcp-year');
     for (var y = 0; y < years.length; y++) years[y].textContent = String(new Date().getFullYear());
   });
